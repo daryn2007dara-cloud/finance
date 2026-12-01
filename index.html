@@ -7,6 +7,7 @@
     <title>Finance Tracker</title>
 
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="dashboard.css" />
   </head>
   <body>
     <aside class="sidebar">
@@ -26,12 +27,56 @@
     <div class="app-content">
       <header class="topbar">
         <h2>Finance Tracker</h2>
-
         <div class="currency">KZT</div>
       </header>
 
       <main class="main-content">
-        <!-- Individual page content -->
+        <section class="dashboard-heading">
+          <h1>Dashboard</h1>
+          <p>Overview of your personal finances</p>
+        </section>
+
+        <section class="summary-grid">
+          <article class="summary-card balance-card">
+            <p>Total Balance</p>
+            <h2 id="total-balance">0 ₸</h2>
+          </article>
+
+          <article class="summary-card income-card">
+            <p>Income</p>
+            <h2 id="total-income">0 ₸</h2>
+          </article>
+
+          <article class="summary-card expense-card">
+            <p>Expenses</p>
+            <h2 id="total-expenses">0 ₸</h2>
+          </article>
+        </section>
+
+        <section class="chart-card">
+          <div class="chart-heading">
+            <h2>Spending Overview</h2>
+            <p>Expenses by category</p>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="spending-chart"></canvas>
+          </div>
+        </section>
+
+        <section class="recent-card">
+          <div class="recent-heading">
+            <h2>Recent Transactions</h2>
+            <a href="transactions.html">View all</a>
+          </div>
+
+          <div class="transaction-list" id="recent-transactions">
+            <!-- Transactions will be added by JavaScript -->
+          </div>
+        </section>
+
+
+        
       </main>
 
       <footer class="footer">
@@ -39,6 +84,8 @@
       </footer>
     </div>
 
-    <script src="js/storage.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="storage.js"></script>
+    <script src="dashboard.js"></script>
   </body>
 </html>
