@@ -410,3 +410,175 @@
 .user-menu__dropdown {
   z-index: 1000;
 }
+
+/* ===== Theme Integration ===== */
+
+.auth-body {
+  background: var(--background);
+}
+
+.auth-logo,
+.auth-card,
+.profile-page {
+  color: var(--text);
+}
+
+.auth-logo span {
+  color: var(--primary);
+}
+
+/* ===== Cards ===== */
+
+.auth-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.auth-card__subtitle,
+.auth-field label,
+.auth-hint,
+.auth-strength__label,
+.auth-switch,
+.profile-meta {
+  color: var(--text-muted);
+}
+
+/* ===== Inputs ===== */
+
+.auth-field input {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.auth-field input::placeholder {
+  color: var(--text-muted);
+}
+
+.auth-field input[readonly] {
+  background: var(--background);
+  color: var(--text-muted);
+}
+
+.auth-field input:focus-visible {
+  outline-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.auth-field--invalid input {
+  border-color: var(--expense);
+}
+
+.auth-field__error {
+  color: var(--expense);
+}
+
+/* ===== Password Toggle ===== */
+
+.auth-password__toggle {
+  color: var(--primary);
+}
+
+.auth-password__toggle:hover {
+  background: var(--primary-light);
+}
+
+.auth-password__toggle:focus-visible {
+  outline-color: var(--primary);
+}
+
+.auth-strength__bar {
+  background: var(--border);
+}
+
+/* ===== Buttons ===== */
+
+.auth-btn:focus-visible {
+  outline-color: var(--primary);
+}
+
+.auth-btn--primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.auth-btn--primary:hover:not(:disabled) {
+  background: var(--primary);
+  filter: brightness(0.9);
+}
+
+.auth-btn--ghost {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.auth-btn--ghost:hover {
+  background: var(--background);
+}
+
+.auth-switch a {
+  color: var(--primary);
+}
+
+/* ===== Account Dropdown ===== */
+
+.user-menu__btn {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.user-menu__btn:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+
+.user-menu__btn:focus-visible {
+  outline-color: var(--primary);
+}
+
+.user-menu__dropdown {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.user-menu__info {
+  border-bottom-color: var(--border);
+}
+
+.user-menu__info span {
+  color: var(--text-muted);
+}
+
+.user-menu__item {
+  color: var(--text);
+}
+
+.user-menu__item:hover {
+  background: var(--background);
+}
+
+.user-menu__item--danger {
+  color: var(--expense);
+}
+
+/* ===== Dark Mode Specific Colors ===== */
+
+[data-theme="dark"] .auth-btn--primary {
+  color: #0f172a;
+}
+
+[data-theme="dark"] .auth-form-error {
+  color: var(--expense);
+  background: #3b2028;
+}
+
+[data-theme="dark"] .auth-form-success {
+  color: var(--income);
+  background: var(--primary-light);
+}
+
+[data-theme="dark"] .user-menu__dropdown {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}

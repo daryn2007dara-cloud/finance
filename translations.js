@@ -73,6 +73,15 @@ const TRANSLATIONS = {
     noBudgets: "No budgets yet",
     noBudgetsDescription:
       "Create your first budget to start tracking expenses.",
+    spent: "Spent",
+    budgetLimit: "Monthly Limit",
+    overBudget: "over budget",
+    remaining: "remaining",
+    editBudget: "Edit Budget",
+    saveBudget: "Save Changes",
+    errorBudgetInvalid: "Please enter a valid category, month and limit.",
+    errorBudgetDuplicate: "A budget for this category already exists.",
+    confirmDeleteBudget: "Delete the {category} budget?",
   },
 
   ru: {
@@ -149,6 +158,15 @@ const TRANSLATIONS = {
     categoryBudgetsDescription: "Контролируйте лимиты расходов по категориям.",
     noBudgets: "Бюджетов пока нет",
     noBudgetsDescription: "Создайте первый бюджет, чтобы отслеживать расходы.",
+    spent: "Потрачено",
+    budgetLimit: "Месячный лимит",
+    overBudget: "сверх бюджета",
+    remaining: "осталось",
+    editBudget: "Редактировать бюджет",
+    saveBudget: "Сохранить изменения",
+    errorBudgetInvalid: "Укажите корректную категорию, месяц и лимит.",
+    errorBudgetDuplicate: "Бюджет для этой категории уже существует.",
+    confirmDeleteBudget: "Удалить бюджет категории «{category}»?",
   },
 
   kk: {
@@ -225,5 +243,14 @@ const TRANSLATIONS = {
     noBudgets: "Әзірге бюджеттер жоқ",
     noBudgetsDescription:
       "Шығындарды бақылау үшін алғашқы бюджетіңізді құрыңыз.",
+    spent: "Жұмсалды",
+    budgetLimit: "Айлық лимит",
+    overBudget: "бюджеттен артық",
+    remaining: "қалды",
+    editBudget: "Бюджетті өңдеу",
+    saveBudget: "Өзгерістерді сақтау",
+    errorBudgetInvalid: "Дұрыс санатты, айды және лимитті енгізіңіз.",
+    errorBudgetDuplicate: "Бұл санат үшін бюджет бұрыннан бар.",
+    confirmDeleteBudget: "«{category}» санатының бюджетін жою керек пе?",
   },
 };
