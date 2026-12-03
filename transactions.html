@@ -9,6 +9,7 @@
     <link rel="icon" type="images/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="transactions.css" />
+    <link rel="stylesheet" href="auth.css" />
     <script>
       document.documentElement.setAttribute(
         "data-theme",
@@ -92,6 +93,22 @@
           </button>
 
           <div class="currency">KZT</div>
+                  <div class="user-menu" id="user-menu" hidden>
+          <button type="button" class="user-menu__btn" id="user-menu-btn"
+                  aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+            <span id="user-initials"></span>
+          </button>
+
+          <div class="user-menu__dropdown" id="user-menu-dropdown" hidden>
+            <div class="user-menu__info">
+              <strong id="user-menu-name"></strong>
+              <span id="user-menu-email"></span>
+            </div>
+            <a href="profile.html" class="user-menu__item">Profile</a>
+            <button type="button" class="user-menu__item user-menu__item--danger"
+                    id="logout-btn">Log out</button>
+          </div>
+        </div>
         </div>
       </header>
 
@@ -357,6 +374,7 @@
       </footer>
     </div>
 
+    <script src="auth.js"></script>
     <script src="storage.js"></script>
     <script src="translations.js"></script>
     <script src="language.js"></script>
