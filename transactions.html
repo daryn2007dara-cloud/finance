@@ -6,12 +6,14 @@
 
     <title>Finance Tracker</title>
 
+    <link rel="icon" type="images/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="transactions.css" />
   </head>
+
   <body>
     <aside class="sidebar">
-      <a href="index.html" class="logo"> Finance<span>Tracker</span> </a>
+      <a href="index.html" class="logo">Finance<span>Tracker</span></a>
 
       <nav class="sidebar-nav">
         <a href="index.html">Dashboard</a>
@@ -27,162 +29,207 @@
     <div class="app-content">
       <header class="topbar">
         <h2>Finance Tracker</h2>
-
         <div class="currency">KZT</div>
       </header>
 
-
-
-
-       <main class="main-content">
+      <main class="main-content">
         <div class="tx-page">
-          <h1 class="tx-title">Транзакции</h1>
+          <h1 class="tx-title">Transactions</h1>
 
-          <!-- 1. Форма добавления / редактирования -->
+          <!-- 1. Add / Edit Transaction Form -->
           <section class="tx-card" aria-labelledby="form-heading">
-            <h2 id="form-heading" class="tx-card__title">Новая транзакция</h2>
+            <h2 id="form-heading" class="tx-card__title">
+              New Transaction
+            </h2>
 
             <form id="transaction-form" novalidate>
               <input type="hidden" id="transaction-id" />
 
               <fieldset class="tx-type">
-                <legend>Тип</legend>
+                <legend>Type</legend>
+
                 <label>
                   <input type="radio" name="type" value="expense" checked />
-                  <span>Расход</span>
+                  <span>Expense</span>
                 </label>
+
                 <label>
                   <input type="radio" name="type" value="income" />
-                  <span>Доход</span>
+                  <span>Income</span>
                 </label>
               </fieldset>
 
               <div class="tx-field">
-                <label for="title">Название</label>
-                <input type="text" id="title" name="title" maxlength="60"
-                       placeholder="Например, Продукты" required />
+                <label for="title">Title</label>
+                <input
+                  type="text"
+                  id="title"
+                  name="title"
+                  maxlength="60"
+                  placeholder="For example, Groceries"
+                  required
+                />
               </div>
 
               <div class="tx-field">
-                <label for="amount">Сумма, ₸ (KZT)</label>
-                <input type="number" id="amount" name="amount"
-                       min="1" step="1" inputmode="numeric"
-                       placeholder="12500" required />
+                <label for="amount">Amount, ₸ (KZT)</label>
+                <input
+                  type="number"
+                  id="amount"
+                  name="amount"
+                  min="1"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="12500"
+                  required
+                />
               </div>
 
               <div class="tx-field">
-                <label for="category">Категория</label>
+                <label for="category">Category</label>
+
                 <select id="category" name="category" required>
-                  <option value="food">Еда</option>
-                  <option value="transport">Транспорт</option>
-                  <option value="shopping">Покупки</option>
-                  <option value="entertainment">Развлечения</option>
-                  <option value="health">Здоровье</option>
-                  <option value="education">Образование</option>
-                  <option value="housing">Жильё</option>
-                  <option value="salary">Зарплата</option>
-                  <option value="freelance">Фриланс</option>
-                  <option value="other">Другое</option>
+                  <option value="food">Food</option>
+                  <option value="transport">Transport</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="entertainment">Entertainment</option>
+                  <option value="health">Health</option>
+                  <option value="education">Education</option>
+                  <option value="housing">Housing</option>
+                  <option value="salary">Salary</option>
+                  <option value="freelance">Freelance</option>
+                  <option value="other">Other</option>
                 </select>
               </div>
 
               <div class="tx-field">
-                <label for="date">Дата</label>
+                <label for="date">Date</label>
                 <input type="date" id="date" name="date" required />
               </div>
 
               <p id="form-error" class="tx-error" role="alert" hidden></p>
 
               <div class="tx-actions">
-                <button type="submit" id="submit-btn" class="tx-btn tx-btn--primary">Добавить</button>
-                <button type="button" id="cancel-btn" class="tx-btn tx-btn--ghost" hidden>Отмена</button>
+                <button
+                  type="submit"
+                  id="submit-btn"
+                  class="tx-btn tx-btn--primary"
+                >
+                  Add Transaction
+                </button>
+
+                <button
+                  type="button"
+                  id="cancel-btn"
+                  class="tx-btn tx-btn--ghost"
+                  hidden
+                >
+                  Cancel
+                </button>
               </div>
             </form>
           </section>
 
-          <!-- 2. Поиск, фильтры, сортировка -->
+          <!-- 2. Search, Filters and Sorting -->
           <section class="tx-card" aria-labelledby="filters-heading">
-            <h2 id="filters-heading" class="tx-card__title">Поиск и фильтры</h2>
+            <h2 id="filters-heading" class="tx-card__title">
+              Search and Filters
+            </h2>
 
             <div class="tx-filters">
               <div class="tx-field tx-field--wide">
-                <label for="search">Поиск по названию</label>
-                <input type="search" id="search" placeholder="Начните вводить…" />
+                <label for="search">Search by Title</label>
+                <input
+                  type="search"
+                  id="search"
+                  placeholder="Search transactions..."
+                />
               </div>
 
               <div class="tx-field">
-                <label for="filter-type">Тип</label>
+                <label for="filter-type">Type</label>
+
                 <select id="filter-type">
-                  <option value="all">Все</option>
-                  <option value="income">Доходы</option>
-                  <option value="expense">Расходы</option>
+                  <option value="all">All</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expenses</option>
                 </select>
               </div>
 
               <div class="tx-field">
-                <label for="filter-category">Категория</label>
+                <label for="filter-category">Category</label>
+
                 <select id="filter-category">
-                  <option value="all">Все</option>
-                  <option value="food">Еда</option>
-                  <option value="transport">Транспорт</option>
-                  <option value="shopping">Покупки</option>
-                  <option value="entertainment">Развлечения</option>
-                  <option value="health">Здоровье</option>
-                  <option value="education">Образование</option>
-                  <option value="housing">Жильё</option>
-                  <option value="salary">Зарплата</option>
-                  <option value="freelance">Фриланс</option>
-                  <option value="other">Другое</option>
+                  <option value="all">All</option>
+                  <option value="food">Food</option>
+                  <option value="transport">Transport</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="entertainment">Entertainment</option>
+                  <option value="health">Health</option>
+                  <option value="education">Education</option>
+                  <option value="housing">Housing</option>
+                  <option value="salary">Salary</option>
+                  <option value="freelance">Freelance</option>
+                  <option value="other">Other</option>
                 </select>
               </div>
 
               <div class="tx-field">
-                <label for="filter-date-from">Дата с</label>
+                <label for="filter-date-from">From Date</label>
                 <input type="date" id="filter-date-from" />
               </div>
 
               <div class="tx-field">
-                <label for="filter-date-to">Дата по</label>
+                <label for="filter-date-to">To Date</label>
                 <input type="date" id="filter-date-to" />
               </div>
 
               <div class="tx-field">
-                <label for="sort">Сортировка</label>
+                <label for="sort">Sort By</label>
+
                 <select id="sort">
-                  <option value="date-desc">Дата: новые сверху</option>
-                  <option value="date-asc">Дата: старые сверху</option>
-                  <option value="amount-desc">Сумма: по убыванию</option>
-                  <option value="amount-asc">Сумма: по возрастанию</option>
+                  <option value="date-desc">Date: Newest First</option>
+                  <option value="date-asc">Date: Oldest First</option>
+                  <option value="amount-desc">Amount: Highest First</option>
+                  <option value="amount-asc">Amount: Lowest First</option>
                 </select>
               </div>
 
-              <button type="button" id="reset-filters" class="tx-btn tx-btn--ghost">Сбросить</button>
+              <button
+                type="button"
+                id="reset-filters"
+                class="tx-btn tx-btn--ghost"
+              >
+                Reset Filters
+              </button>
             </div>
           </section>
 
-          <!-- 3. История транзакций -->
+          <!-- 3. Transaction History -->
           <section class="tx-card" aria-labelledby="history-heading">
             <div class="tx-card__head">
-              <h2 id="history-heading" class="tx-card__title">История</h2>
+              <h2 id="history-heading" class="tx-card__title">
+                Transaction History
+              </h2>
+
               <span id="tx-count" class="tx-count"></span>
             </div>
 
             <ul id="transactions-list" class="tx-list"></ul>
 
-            <p id="empty-state" class="tx-empty" hidden>Транзакции не найдены</p>
+            <p id="empty-state" class="tx-empty" hidden>
+              No transactions found
+            </p>
           </section>
         </div>
       </main>
-
-
-
-
 
       <footer class="footer">
         <p>&copy; 2026 Finance Tracker</p>
       </footer>
     </div>
-<script src="storage.js"></script>
-<script src="transactions.js"></script>
+
+    <script src="storage.js"></script>
+    <script src="transactions.js"></script>
   </body>
 </html>

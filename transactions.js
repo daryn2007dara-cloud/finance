@@ -197,16 +197,16 @@ function validateTransaction(data) {
     return "Сумма должна быть больше нуля.";
   }
   if (!Number.isInteger(data.amount)) {
-    return "Введите сумму целым числом, без копеек.";
+    return "Enter the whole sum";
   }
   if (data.date === "") {
-    return "Выберите дату.";
+    return "Choose date";
   }
   if (data.type !== "income" && data.type !== "expense") {
-    return "Выберите тип транзакции.";
+    return "Choose transaction type";
   }
   if (!CATEGORY_LABELS[data.category]) {
-    return "Выберите категорию.";
+    return "Choose catergory.";
   }
   return "";
 }
@@ -265,8 +265,8 @@ function startEditing(id) {
   categoryInput.value = transaction.category;
   dateInput.value = transaction.date;
 
-  formTitleEl.textContent = "Редактирование";
-  submitBtn.textContent = "Сохранить";
+  formTitleEl.textContent = "Edit";
+  submitBtn.textContent = "Save";
   cancelBtn.hidden = false;
   hideError();
 
@@ -280,8 +280,8 @@ function startEditing(id) {
 // Возвращаем форму в режим "Добавление"
 function stopEditing() {
   resetForm();
-  formTitleEl.textContent = "Новая транзакция";
-  submitBtn.textContent = "Добавить";
+  formTitleEl.textContent = "New transaction";
+  submitBtn.textContent = "Add";
   cancelBtn.hidden = true;
   renderTransactions();
 }
@@ -290,7 +290,7 @@ function deleteTransaction(id) {
   const transaction = findTransaction(id);
   if (!transaction) return;
 
-  const confirmed = confirm(`Удалить транзакцию «${transaction.title}»?`);
+  const confirmed = confirm(`Delete transaction «${transaction.title}»?`);
   if (!confirmed) return;
 
   transactions = transactions.filter(function (t) {
