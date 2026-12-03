@@ -15,15 +15,33 @@
         localStorage.getItem("finance_theme") || "light",
       );
     </script>
+    <script>
+      const savedLanguage = localStorage.getItem("finance_language") || "en";
+
+      document.documentElement.lang = savedLanguage;
+
+      if (savedLanguage !== "en") {
+        document.documentElement.classList.add("language-loading");
+      }
+    </script>
   </head>
   <body>
     <aside class="sidebar">
       <a href="index.html" class="logo"> Finance<span>Tracker</span> </a>
 
       <nav class="sidebar-nav">
-        <a href="index.html" class="active" aria-current="page">Dashboard</a>
-        <a href="transactions.html">Transactions</a>
-        <a href="budget.html">Budget</a>
+        <a
+          href="index.html"
+          class="active"
+          aria-current="page"
+          data-i18n="dashboard"
+        >
+          Dashboard
+        </a>
+
+        <a href="transactions.html" data-i18n="transactions"> Transactions </a>
+
+        <a href="budget.html" data-i18n="budget"> Budget </a>
       </nav>
 
       <div class="sidebar-footer">
@@ -78,31 +96,33 @@
 
       <main class="main-content">
         <section class="dashboard-heading">
-          <h1>Dashboard</h1>
-          <p>Overview of your personal finances</p>
+          <h1 data-i18n="dashboard">Dashboard</h1>
+          <p data-i18n="dashboardDescription">
+            Overview of your personal finances
+          </p>
         </section>
 
         <section class="summary-grid">
           <article class="summary-card balance-card">
-            <p>Total Balance</p>
+            <p data-i18n="totalBalance">Total Balance</p>
             <h2 id="total-balance">0 ₸</h2>
           </article>
 
           <article class="summary-card income-card">
-            <p>Income</p>
+            <p data-i18n="totalIncome">Income</p>
             <h2 id="total-income">0 ₸</h2>
           </article>
 
           <article class="summary-card expense-card">
-            <p>Expenses</p>
+            <p data-i18n="totalExpenses">Expenses</p>
             <h2 id="total-expenses">0 ₸</h2>
           </article>
         </section>
 
         <section class="chart-card">
           <div class="chart-heading">
-            <h2>Spending Overview</h2>
-            <p>Expenses by category</p>
+            <h2 data-i18n="spendingOverview">Spending Overview</h2>
+            <p data-i18n="expensesByCategory">Expenses by category</p>
           </div>
 
           <div class="chart-container">
@@ -112,8 +132,8 @@
 
         <section class="recent-card">
           <div class="recent-heading">
-            <h2>Recent Transactions</h2>
-            <a href="transactions.html">View all</a>
+            <h2 data-i18n="recentTransactions">Recent Transactions</h2>
+            <a href="transactions.html" data-i18n="viewAll">View all</a>
           </div>
 
           <div class="transaction-list" id="recent-transactions">
@@ -128,10 +148,11 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <script src="storage.js"></script>
-    <script src="dashboard.js"></script>
-    <script src="theme.js"></script>
     <script src="translations.js"></script>
     <script src="language.js"></script>
+    <script src="theme.js"></script>
+    <script src="dashboard.js"></script>
   </body>
 </html>

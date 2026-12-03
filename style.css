@@ -320,3 +320,13 @@ button {
         font-size: 12px;
     }
 }
+
+/* ===== Prevent Language Flash ===== */
+
+.language-loading [data-i18n] {
+    visibility: hidden;
+}
+
+.language-loading .language-switcher {
+    visibility: hidden;
+}

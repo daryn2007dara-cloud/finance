@@ -10,8 +10,15 @@ if (!TRANSLATIONS[currentLanguage]) {
 
 /* ===== Translation Function ===== */
 
-function t(key) {
-  return TRANSLATIONS[currentLanguage][key] ?? TRANSLATIONS.en[key] ?? key;
+function t(key, params = {}) {
+    const translation =
+        TRANSLATIONS[currentLanguage][key]
+        ?? TRANSLATIONS.en[key]
+        ?? key;
+
+    return translation.replace(/\{(\w+)\}/g, (match, name) => {
+        return params[name] ?? match;
+    });
 }
 
 /* ===== Apply Language ===== */
@@ -49,12 +56,18 @@ function applyLanguage(language) {
 
 /* ===== Event Listeners ===== */
 
-document.querySelectorAll(".lang-btn").forEach((button) => {
-  button.addEventListener("click", () => {
-    applyLanguage(button.dataset.lang);
-  });
+document.addEventListener("click", (event) => {
+  const button = event.target.closest(".lang-btn");
+
+  if (!button) return;
+
+  const language = button.dataset.lang;
+
+  applyLanguage(language);
 });
 
 /* ===== Initialization ===== */
 
 applyLanguage(currentLanguage);
+
+document.documentElement.classList.remove("language-loading");

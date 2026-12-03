@@ -15,6 +15,15 @@
         localStorage.getItem("finance_theme") || "light",
       );
     </script>
+    <script>
+      const savedLanguage = localStorage.getItem("finance_language") || "en";
+
+      document.documentElement.lang = savedLanguage;
+
+      if (savedLanguage !== "en") {
+        document.documentElement.classList.add("language-loading");
+      }
+    </script>
   </head>
 
   <body>
@@ -22,9 +31,18 @@
       <a href="index.html" class="logo">Finance<span>Tracker</span></a>
 
       <nav class="sidebar-nav">
-        <a href="index.html">Dashboard</a>
-        <a href="transactions.html">Transactions</a>
-        <a href="budget.html">Budget</a>
+        <a href="index.html" data-i18n="dashboard"> Dashboard </a>
+
+        <a
+          href="transactions.html"
+          class="active"
+          aria-current="page"
+          data-i18n="transactions"
+        >
+          Transactions
+        </a>
+
+        <a href="budget.html" data-i18n="budget"> Budget </a>
       </nav>
 
       <div class="sidebar-footer">
@@ -79,43 +97,53 @@
 
       <main class="main-content">
         <div class="tx-page">
-          <h1 class="tx-title">Transactions</h1>
+          <h1 class="tx-title" data-i18n="transactions">Transactions</h1>
 
-          <!-- 1. Add / Edit Transaction Form -->
+          <!-- Add / Edit Transaction Form -->
+
           <section class="tx-card" aria-labelledby="form-heading">
-            <h2 id="form-heading" class="tx-card__title">New Transaction</h2>
+            <h2
+              id="form-heading"
+              class="tx-card__title"
+              data-i18n="newTransaction"
+            >
+              New Transaction
+            </h2>
 
             <form id="transaction-form" novalidate>
               <input type="hidden" id="transaction-id" />
 
               <fieldset class="tx-type">
-                <legend>Type</legend>
+                <legend data-i18n="transactionType">Type</legend>
 
                 <label>
                   <input type="radio" name="type" value="expense" checked />
-                  <span>Expense</span>
+                  <span data-i18n="expense">Expense</span>
                 </label>
 
                 <label>
                   <input type="radio" name="type" value="income" />
-                  <span>Income</span>
+                  <span data-i18n="income">Income</span>
                 </label>
               </fieldset>
 
               <div class="tx-field">
-                <label for="title">Title</label>
+                <label for="title" data-i18n="transactionTitle"> Title </label>
+
                 <input
                   type="text"
                   id="title"
                   name="title"
                   maxlength="60"
                   placeholder="For example, Groceries"
+                  data-i18n-placeholder="titlePlaceholder"
                   required
                 />
               </div>
 
               <div class="tx-field">
-                <label for="amount">Amount, ₸ (KZT)</label>
+                <label for="amount" data-i18n="amount"> Amount, ₸ (KZT) </label>
+
                 <input
                   type="number"
                   id="amount"
@@ -129,24 +157,35 @@
               </div>
 
               <div class="tx-field">
-                <label for="category">Category</label>
+                <label for="category" data-i18n="category"> Category </label>
 
                 <select id="category" name="category" required>
-                  <option value="food">Food</option>
-                  <option value="transport">Transport</option>
-                  <option value="shopping">Shopping</option>
-                  <option value="entertainment">Entertainment</option>
-                  <option value="health">Health</option>
-                  <option value="education">Education</option>
-                  <option value="housing">Housing</option>
-                  <option value="salary">Salary</option>
-                  <option value="freelance">Freelance</option>
-                  <option value="other">Other</option>
+                  <option value="food" data-i18n="food">Food</option>
+                  <option value="transport" data-i18n="transport">
+                    Transport
+                  </option>
+                  <option value="shopping" data-i18n="shopping">
+                    Shopping
+                  </option>
+                  <option value="entertainment" data-i18n="entertainment">
+                    Entertainment
+                  </option>
+                  <option value="health" data-i18n="health">Health</option>
+                  <option value="education" data-i18n="education">
+                    Education
+                  </option>
+                  <option value="housing" data-i18n="housing">Housing</option>
+                  <option value="salary" data-i18n="salary">Salary</option>
+                  <option value="freelance" data-i18n="freelance">
+                    Freelance
+                  </option>
+                  <option value="other" data-i18n="other">Other</option>
                 </select>
               </div>
 
               <div class="tx-field">
-                <label for="date">Date</label>
+                <label for="date" data-i18n="date"> Date </label>
+
                 <input type="date" id="date" name="date" required />
               </div>
 
@@ -157,6 +196,7 @@
                   type="submit"
                   id="submit-btn"
                   class="tx-btn tx-btn--primary"
+                  data-i18n="addTransaction"
                 >
                   Add Transaction
                 </button>
@@ -165,6 +205,7 @@
                   type="button"
                   id="cancel-btn"
                   class="tx-btn tx-btn--ghost"
+                  data-i18n="cancel"
                   hidden
                 >
                   Cancel
@@ -173,68 +214,106 @@
             </form>
           </section>
 
-          <!-- 2. Search, Filters and Sorting -->
+          <!-- Search, Filters and Sorting -->
+
           <section class="tx-card" aria-labelledby="filters-heading">
-            <h2 id="filters-heading" class="tx-card__title">
+            <h2
+              id="filters-heading"
+              class="tx-card__title"
+              data-i18n="searchAndFilters"
+            >
               Search and Filters
             </h2>
 
             <div class="tx-filters">
               <div class="tx-field tx-field--wide">
-                <label for="search">Search by Title</label>
+                <label for="search" data-i18n="searchByTitle">
+                  Search by Title
+                </label>
+
                 <input
                   type="search"
                   id="search"
                   placeholder="Search transactions..."
+                  data-i18n-placeholder="searchPlaceholder"
                 />
               </div>
 
               <div class="tx-field">
-                <label for="filter-type">Type</label>
+                <label for="filter-type" data-i18n="transactionType">
+                  Type
+                </label>
 
                 <select id="filter-type">
-                  <option value="all">All</option>
-                  <option value="income">Income</option>
-                  <option value="expense">Expenses</option>
+                  <option value="all" data-i18n="all">All</option>
+                  <option value="income" data-i18n="income">Income</option>
+                  <option value="expense" data-i18n="expense">Expense</option>
                 </select>
               </div>
 
               <div class="tx-field">
-                <label for="filter-category">Category</label>
+                <label for="filter-category" data-i18n="category">
+                  Category
+                </label>
 
                 <select id="filter-category">
-                  <option value="all">All</option>
-                  <option value="food">Food</option>
-                  <option value="transport">Transport</option>
-                  <option value="shopping">Shopping</option>
-                  <option value="entertainment">Entertainment</option>
-                  <option value="health">Health</option>
-                  <option value="education">Education</option>
-                  <option value="housing">Housing</option>
-                  <option value="salary">Salary</option>
-                  <option value="freelance">Freelance</option>
-                  <option value="other">Other</option>
+                  <option value="all" data-i18n="all">All</option>
+                  <option value="food" data-i18n="food">Food</option>
+                  <option value="transport" data-i18n="transport">
+                    Transport
+                  </option>
+                  <option value="shopping" data-i18n="shopping">
+                    Shopping
+                  </option>
+                  <option value="entertainment" data-i18n="entertainment">
+                    Entertainment
+                  </option>
+                  <option value="health" data-i18n="health">Health</option>
+                  <option value="education" data-i18n="education">
+                    Education
+                  </option>
+                  <option value="housing" data-i18n="housing">Housing</option>
+                  <option value="salary" data-i18n="salary">Salary</option>
+                  <option value="freelance" data-i18n="freelance">
+                    Freelance
+                  </option>
+                  <option value="other" data-i18n="other">Other</option>
                 </select>
               </div>
 
               <div class="tx-field">
-                <label for="filter-date-from">From Date</label>
+                <label for="filter-date-from" data-i18n="fromDate">
+                  From Date
+                </label>
+
                 <input type="date" id="filter-date-from" />
               </div>
 
               <div class="tx-field">
-                <label for="filter-date-to">To Date</label>
+                <label for="filter-date-to" data-i18n="toDate"> To Date </label>
+
                 <input type="date" id="filter-date-to" />
               </div>
 
               <div class="tx-field">
-                <label for="sort">Sort By</label>
+                <label for="sort" data-i18n="sortBy"> Sort By </label>
 
                 <select id="sort">
-                  <option value="date-desc">Date: Newest First</option>
-                  <option value="date-asc">Date: Oldest First</option>
-                  <option value="amount-desc">Amount: Highest First</option>
-                  <option value="amount-asc">Amount: Lowest First</option>
+                  <option value="date-desc" data-i18n="newestFirst">
+                    Date: Newest First
+                  </option>
+
+                  <option value="date-asc" data-i18n="oldestFirst">
+                    Date: Oldest First
+                  </option>
+
+                  <option value="amount-desc" data-i18n="highestFirst">
+                    Amount: Highest First
+                  </option>
+
+                  <option value="amount-asc" data-i18n="lowestFirst">
+                    Amount: Lowest First
+                  </option>
                 </select>
               </div>
 
@@ -242,16 +321,22 @@
                 type="button"
                 id="reset-filters"
                 class="tx-btn tx-btn--ghost"
+                data-i18n="resetFilters"
               >
                 Reset Filters
               </button>
             </div>
           </section>
 
-          <!-- 3. Transaction History -->
+          <!-- Transaction History -->
+
           <section class="tx-card" aria-labelledby="history-heading">
             <div class="tx-card__head">
-              <h2 id="history-heading" class="tx-card__title">
+              <h2
+                id="history-heading"
+                class="tx-card__title"
+                data-i18n="transactionHistory"
+              >
                 Transaction History
               </h2>
 
