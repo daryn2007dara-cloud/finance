@@ -1,0 +1,412 @@
+/* ===== Страницы входа и регистрации ===== */
+.auth-body {
+  min-height: 100vh;
+  margin: 0;
+  background: #f4f5f6;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px 16px;
+}
+
+.auth-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2933;
+  text-decoration: none;
+}
+
+.auth-logo span {
+  color: #1f5c3f;
+}
+
+/* ===== Карточка (общая для auth и profile) ===== */
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #e3e6e8;
+  border-radius: 12px;
+  color: #1f2933;
+}
+
+.auth-card *,
+.auth-card *::before,
+.auth-card *::after {
+  box-sizing: border-box;
+}
+
+.auth-card__title {
+  margin: 0 0 4px;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.auth-card__subtitle {
+  margin: 0 0 24px;
+  color: #6b7280;
+  font-size: 0.9375rem;
+}
+
+/* Гарантируем, что атрибут hidden всегда работает */
+.auth-card [hidden],
+.profile-page [hidden] {
+  display: none !important;
+}
+
+/* ===== Поля ===== */
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.auth-field label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.auth-field input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 1rem; /* 16px: iOS не приближает страницу при фокусе */
+  color: #1f2933;
+  background: #fff;
+  border: 1px solid #e3e6e8;
+  border-radius: 8px;
+}
+
+.auth-field input:focus-visible {
+  outline: 2px solid #1f5c3f;
+  outline-offset: 1px;
+  border-color: #1f5c3f;
+}
+
+.auth-field input[readonly] {
+  background: #f4f5f6;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+/* Поле с ошибкой (класс добавит JS) */
+.auth-field--invalid input {
+  border-color: #c0392b;
+}
+
+.auth-field__error {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #c0392b;
+}
+
+.auth-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+
+/* ===== Пароль с кнопкой «Показать» ===== */
+.auth-password {
+  position: relative;
+}
+
+.auth-password input {
+  padding-right: 88px; /* место под кнопку */
+}
+
+.auth-password__toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  height: 30px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: #1f5c3f;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.auth-password__toggle:hover {
+  background: #e8f3ec;
+}
+
+.auth-password__toggle:focus-visible {
+  outline: 2px solid #1f5c3f;
+}
+
+/* ===== Индикатор надёжности пароля ===== */
+.auth-strength {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-strength__bar {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  background: #e3e6e8;
+  border-radius: 3px;
+}
+
+.auth-strength__bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #c0392b;
+  border-radius: 3px;
+  transition: width 0.2s, background 0.2s;
+}
+
+.auth-strength__label {
+  min-width: 70px;
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+
+/* JS будет ставить data-level="1", "2" или "3" */
+.auth-strength[data-level="1"] .auth-strength__bar span {
+  width: 33%;
+  background: #c0392b;
+}
+
+.auth-strength[data-level="2"] .auth-strength__bar span {
+  width: 66%;
+  background: #d49a1a;
+}
+
+.auth-strength[data-level="3"] .auth-strength__bar span {
+  width: 100%;
+  background: #1a7f4b;
+}
+
+/* ===== Общие сообщения формы ===== */
+.auth-form-error,
+.auth-form-success {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  border-radius: 8px;
+}
+
+.auth-form-error {
+  color: #c0392b;
+  background: #fdf0ee;
+}
+
+.auth-form-success {
+  color: #1a7f4b;
+  background: #e8f3ec;
+}
+
+/* ===== Кнопки ===== */
+.auth-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 20px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.auth-btn:focus-visible {
+  outline: 2px solid #1f5c3f;
+  outline-offset: 2px;
+}
+
+.auth-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-btn--primary {
+  width: 100%;
+  color: #fff;
+  background: #1f5c3f;
+}
+
+.auth-btn--primary:hover:not(:disabled) {
+  background: #174a32;
+}
+
+.auth-btn--ghost {
+  color: #1f2933;
+  background: #fff;
+  border-color: #e3e6e8;
+}
+
+.auth-btn--ghost:hover {
+  background: #f4f5f6;
+}
+
+/* На странице профиля основная кнопка не растягивается на всю ширину */
+.profile-card .auth-btn--primary {
+  width: auto;
+}
+
+/* ===== Ссылка «Нет аккаунта? / Уже есть аккаунт?» ===== */
+.auth-switch {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 0.9375rem;
+  color: #6b7280;
+}
+
+.auth-switch a {
+  color: #1f5c3f;
+  font-weight: 500;
+}
+
+/* ===== Страница профиля ===== */
+.profile-page {
+  max-width: 640px;
+  margin: 0 auto;
+  color: #1f2933;
+}
+
+.profile-title {
+  margin: 0 0 20px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.profile-page .auth-card {
+  max-width: none;
+  margin-bottom: 20px;
+}
+
+.profile-card__title {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.profile-meta {
+  margin: 0 0 16px;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+/* ===== Кнопка аккаунта в topbar (понадобится на шаге 7) ===== */
+.user-menu {
+  position: relative;
+}
+
+.user-menu__btn {
+  width: 40px;
+  height: 40px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1f5c3f;
+  background: #e8f3ec;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.user-menu__btn:hover {
+  background: #d8eadf;
+}
+
+.user-menu__btn:focus-visible {
+  outline: 2px solid #1f5c3f;
+  outline-offset: 2px;
+}
+
+.user-menu__dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  min-width: 220px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #e3e6e8;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.user-menu__dropdown[hidden],
+.user-menu[hidden] {
+  display: none;
+}
+
+.user-menu__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #e3e6e8;
+  overflow-wrap: anywhere;
+}
+
+.user-menu__info span {
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+
+.user-menu__item {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: left;
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.user-menu__item:hover {
+  background: #f4f5f6;
+}
+
+.user-menu__item--danger {
+  color: #c0392b;
+}
+
+/* ===== Телефоны ===== */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 20px;
+  }
+
+  .profile-card .auth-btn--primary {
+    width: 100%;
+  }
+}
+.topbar {
+  position: relative;
+  z-index: 20;
+  overflow: visible;
+}
+
+.user-menu__dropdown {
+  z-index: 1000;
+}

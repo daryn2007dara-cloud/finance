@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Вход — Finance Tracker</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body class="auth-body">
+    <main class="auth-page">
+      <a href="index.html" class="auth-logo">Finance<span>Tracker</span></a>
+
+      <section class="auth-card" aria-labelledby="login-heading">
+        <h1 id="login-heading" class="auth-card__title">Вход</h1>
+        <p class="auth-card__subtitle">Рады видеть вас снова</p>
+
+        <form id="login-form" novalidate>
+          <div class="auth-field">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" name="email"
+                   autocomplete="email" placeholder="name@example.com" required />
+          </div>
+
+          <div class="auth-field">
+            <label for="login-password">Пароль</label>
+            <div class="auth-password">
+              <input type="password" id="login-password" name="password"
+                     autocomplete="current-password" placeholder="Ваш пароль" required />
+              <button type="button" class="auth-password__toggle"
+                      data-toggle-for="login-password"
+                      aria-label="Показать пароль">Показать</button>
+            </div>
+          </div>
+
+          <p class="auth-form-error" id="login-error" role="alert" hidden></p>
+
+          <button type="submit" class="auth-btn auth-btn--primary" id="login-btn">
+            Войти
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Нет аккаунта? <a href="register.html">Зарегистрироваться</a>
+        </p>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+  </body>
+</html>

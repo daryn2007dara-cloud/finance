@@ -6,6 +6,7 @@
 
     <title>Finance Tracker</title>
 
+    <link rel="stylesheet" href="auth.css" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="dashboard.css" />
@@ -90,9 +91,27 @@
             <span id="theme-icon">☾</span>
           </button>
 
-          <div class="currency">KZT</div>
+                  <div class="currency">KZT</div>
+
+        <div class="user-menu" id="user-menu" hidden>
+          <button type="button" class="user-menu__btn" id="user-menu-btn"
+                  aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+            <span id="user-initials"></span>
+          </button>
+
+          <div class="user-menu__dropdown" id="user-menu-dropdown" hidden>
+            <div class="user-menu__info">
+              <strong id="user-menu-name"></strong>
+              <span id="user-menu-email"></span>
+            </div>
+            <a href="profile.html" class="user-menu__item">Profile</a>
+            <button type="button" class="user-menu__item user-menu__item--danger"
+                    id="logout-btn">Log out</button>
+          </div>
         </div>
-      </header>
+      </div>
+    </header>
+      
 
       <main class="main-content">
         <section class="dashboard-heading">
@@ -149,10 +168,12 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+    <script src="auth.js"></script>
     <script src="storage.js"></script>
     <script src="translations.js"></script>
     <script src="language.js"></script>
     <script src="theme.js"></script>
     <script src="dashboard.js"></script>
+    
   </body>
 </html>
