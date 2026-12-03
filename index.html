@@ -6,9 +6,15 @@
 
     <title>Finance Tracker</title>
 
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="dashboard.css" />
+    <script>
+      document.documentElement.setAttribute(
+        "data-theme",
+        localStorage.getItem("finance_theme") || "light",
+      );
+    </script>
   </head>
   <body>
     <aside class="sidebar">
@@ -28,7 +34,18 @@
     <div class="app-content">
       <header class="topbar">
         <h2>Finance Tracker</h2>
-        <div class="currency">KZT</div>
+        <div class="topbar-actions">
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+          >
+            <span id="theme-icon">☾</span>
+          </button>
+
+          <div class="currency">KZT</div>
+        </div>
       </header>
 
       <main class="main-content">
@@ -75,9 +92,6 @@
             <!-- Transactions will be added by JavaScript -->
           </div>
         </section>
-
-
-        
       </main>
 
       <footer class="footer">
@@ -88,5 +102,6 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="storage.js"></script>
     <script src="dashboard.js"></script>
+    <script src="theme.js"></script>
   </body>
 </html>

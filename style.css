@@ -184,3 +184,74 @@ button {
         padding: 16px;
     }
 }
+
+/* ===== Dark Mode ===== */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --primary: #4ade80;
+    --primary-light: #1e3b32;
+
+    --background: #0f172a;
+    --surface: #1e293b;
+
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+
+    --border: #334155;
+
+    --income: #4ade80;
+    --expense: #f87171;
+}
+
+/* ===== Theme Toggle ===== */
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+#theme-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle {
+    border-radius: 10px;
+}
+
+.theme-toggle svg {
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover svg {
+    transform: rotate(15deg);
+}

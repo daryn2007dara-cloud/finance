@@ -6,9 +6,15 @@
 
     <title>Finance Tracker</title>
 
-    <link rel="icon" type="images/svg+xml" href="favicon.svg">
+    <link rel="icon" type="images/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="transactions.css" />
+    <script>
+      document.documentElement.setAttribute(
+        "data-theme",
+        localStorage.getItem("finance_theme") || "light",
+      );
+    </script>
   </head>
 
   <body>
@@ -29,7 +35,18 @@
     <div class="app-content">
       <header class="topbar">
         <h2>Finance Tracker</h2>
-        <div class="currency">KZT</div>
+        <div class="topbar-actions">
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+          >
+            <span id="theme-icon">☾</span>
+          </button>
+
+          <div class="currency">KZT</div>
+        </div>
       </header>
 
       <main class="main-content">
@@ -38,9 +55,7 @@
 
           <!-- 1. Add / Edit Transaction Form -->
           <section class="tx-card" aria-labelledby="form-heading">
-            <h2 id="form-heading" class="tx-card__title">
-              New Transaction
-            </h2>
+            <h2 id="form-heading" class="tx-card__title">New Transaction</h2>
 
             <form id="transaction-form" novalidate>
               <input type="hidden" id="transaction-id" />
@@ -231,5 +246,6 @@
 
     <script src="storage.js"></script>
     <script src="transactions.js"></script>
+    <script src="theme.js"></script>
   </body>
 </html>

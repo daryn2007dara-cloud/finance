@@ -9,6 +9,12 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="budget.css" />
+    <script>
+      document.documentElement.setAttribute(
+        "data-theme",
+        localStorage.getItem("finance_theme") || "light",
+      );
+    </script>
   </head>
 
   <body>
@@ -29,7 +35,18 @@
     <div class="app-content">
       <header class="topbar">
         <h2>Finance Tracker</h2>
-        <div class="currency">KZT</div>
+        <div class="topbar-actions">
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+          >
+            <span id="theme-icon">☾</span>
+          </button>
+
+          <div class="currency">KZT</div>
+        </div>
       </header>
 
       <main class="main-content">
@@ -127,5 +144,6 @@
 
     <script src="storage.js"></script>
     <script src="budget.js"></script>
+    <script src="theme.js"></script>
   </body>
 </html>
