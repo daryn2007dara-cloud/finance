@@ -1,345 +1,422 @@
-/* ===== Переменные (доступны только внутри .tx-page) ===== */
-.tx-page {
-  --tx-accent: #1f5c3f;
-  --tx-accent-hover: #174a32;
-  --tx-income: #1a7f4b;
-  --tx-expense: #c0392b;
-  --tx-text: #1f2933;
-  --tx-muted: #6b7280;
-  --tx-border: #e3e6e8;
-  --tx-surface: #ffffff;
-  --tx-radius: 10px;
+  /* ===== Переменные (доступны только внутри .tx-page) ===== */
+  .tx-page {
+    --tx-accent: #1f5c3f;
+    --tx-accent-hover: #174a32;
+    --tx-income: #1a7f4b;
+    --tx-expense: #c0392b;
+    --tx-text: #1f2933;
+    --tx-muted: #6b7280;
+    --tx-border: #e3e6e8;
+    --tx-surface: #ffffff;
+    --tx-radius: 10px;
 
-  max-width: 960px;
-  margin: 0 auto;
-  color: var(--tx-text);
-}
+    max-width: 960px;
+    margin: 0 auto;
+    color: var(--tx-text);
+  }
 
-.tx-page *,
-.tx-page *::before,
-.tx-page *::after {
-  box-sizing: border-box;
-}
+  .tx-page *,
+  .tx-page *::before,
+  .tx-page *::after {
+    box-sizing: border-box;
+  }
 
-/* Без этого display у элементов может перебить атрибут hidden */
-.tx-page [hidden] {
-  display: none !important;
-}
+  /* Без этого display у элементов может перебить атрибут hidden */
+  .tx-page [hidden] {
+    display: none !important;
+  }
 
-/* ===== Заголовок и карточки ===== */
-.tx-title {
-  margin: 0 0 20px;
-  font-size: 1.5rem;
-  font-weight: 600;
-}
+  /* ===== Заголовок и карточки ===== */
+  .tx-title {
+    margin: 0 0 20px;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
 
-.tx-card {
-  background: var(--tx-surface);
-  border: 1px solid var(--tx-border);
-  border-radius: var(--tx-radius);
-  padding: 20px;
-  margin-bottom: 20px;
-}
+  .tx-card {
+    background: var(--tx-surface);
+    border: 1px solid var(--tx-border);
+    border-radius: var(--tx-radius);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
 
-.tx-card__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
+  .tx-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
 
-.tx-card__title {
-  margin: 0 0 16px;
-  font-size: 1.05rem;
-  font-weight: 600;
-}
+  .tx-card__title {
+    margin: 0 0 16px;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
 
-.tx-card__head .tx-card__title {
-  margin-bottom: 16px;
-}
+  .tx-card__head .tx-card__title {
+    margin-bottom: 16px;
+  }
 
-.tx-count {
-  font-size: 0.875rem;
-  color: var(--tx-muted);
-}
+  .tx-count {
+    font-size: 0.875rem;
+    color: var(--tx-muted);
+  }
 
-/* ===== Поля формы ===== */
-.tx-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
+  /* ===== Поля формы ===== */
+  .tx-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
 
-.tx-field label {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--tx-muted);
-}
+  .tx-field label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--tx-muted);
+  }
 
-.tx-field input,
-.tx-field select {
-  width: 100%;
-  height: 40px;
-  padding: 0 12px;
-  font: inherit;
-  font-size: 1rem; /* 16px: iOS не будет приближать страницу при фокусе */
-  color: var(--tx-text);
-  background: #fff;
-  border: 1px solid var(--tx-border);
-  border-radius: 8px;
-}
+  .tx-field input,
+  .tx-field select {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 1rem; /* 16px: iOS не будет приближать страницу при фокусе */
+    color: var(--tx-text);
+    background: #fff;
+    border: 1px solid var(--tx-border);
+    border-radius: 8px;
+  }
 
-.tx-field input:focus-visible,
-.tx-field select:focus-visible {
-  outline: 2px solid var(--tx-accent);
-  outline-offset: 1px;
-  border-color: var(--tx-accent);
-}
+  .tx-field input:focus-visible,
+  .tx-field select:focus-visible {
+    outline: 2px solid var(--tx-accent);
+    outline-offset: 1px;
+    border-color: var(--tx-accent);
+  }
 
-/* Форма: две колонки на широком экране */
-#transaction-form {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
+  /* Форма: две колонки на широком экране */
+  #transaction-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
 
-.tx-type,
-.tx-error,
-.tx-actions {
-  grid-column: 1 / -1;
-}
+  .tx-type,
+  .tx-error,
+  .tx-actions {
+    grid-column: 1 / -1;
+  }
 
-/* ===== Переключатель Расход / Доход ===== */
-.tx-type {
-  display: flex;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
+  /* ===== Переключатель Расход / Доход ===== */
+  .tx-type {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
 
-.tx-type legend {
-  padding: 0;
-  margin-bottom: 6px;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--tx-muted);
-}
+  .tx-type legend {
+    padding: 0;
+    margin-bottom: 6px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--tx-muted);
+  }
 
-.tx-type label {
-  flex: 1;
-  cursor: pointer;
-}
+  .tx-type label {
+    flex: 1;
+    cursor: pointer;
+  }
 
-/* Настоящую радиокнопку прячем, но оставляем доступной с клавиатуры */
-.tx-type input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
+  /* Настоящую радиокнопку прячем, но оставляем доступной с клавиатуры */
+  .tx-type input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
 
-.tx-type span {
-  display: block;
-  padding: 10px 12px;
-  text-align: center;
-  font-weight: 500;
-  border: 1px solid var(--tx-border);
-  border-radius: 8px;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
+  .tx-type span {
+    display: block;
+    padding: 10px 12px;
+    text-align: center;
+    font-weight: 500;
+    border: 1px solid var(--tx-border);
+    border-radius: 8px;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
 
-.tx-type input[value="expense"]:checked + span {
-  background: var(--tx-expense);
-  border-color: var(--tx-expense);
-  color: #fff;
-}
+  .tx-type input[value="expense"]:checked + span {
+    background: var(--tx-expense);
+    border-color: var(--tx-expense);
+    color: #fff;
+  }
 
-.tx-type input[value="income"]:checked + span {
-  background: var(--tx-income);
-  border-color: var(--tx-income);
-  color: #fff;
-}
+  .tx-type input[value="income"]:checked + span {
+    background: var(--tx-income);
+    border-color: var(--tx-income);
+    color: #fff;
+  }
 
-.tx-type input:focus-visible + span {
-  outline: 2px solid var(--tx-accent);
-  outline-offset: 2px;
-}
+  .tx-type input:focus-visible + span {
+    outline: 2px solid var(--tx-accent);
+    outline-offset: 2px;
+  }
 
-/* ===== Ошибка формы ===== */
-.tx-error {
-  margin: 0;
-  padding: 10px 12px;
-  font-size: 0.875rem;
-  color: var(--tx-expense);
-  background: #fdf0ee;
-  border-radius: 8px;
-}
+  /* ===== Ошибка формы ===== */
+  .tx-error {
+    margin: 0;
+    padding: 10px 12px;
+    font-size: 0.875rem;
+    color: var(--tx-expense);
+    background: #fdf0ee;
+    border-radius: 8px;
+  }
 
-/* ===== Кнопки ===== */
-.tx-actions {
-  display: flex;
-  gap: 8px;
-}
+  /* ===== Кнопки ===== */
+  .tx-actions {
+    display: flex;
+    gap: 8px;
+  }
 
-.tx-btn {
-  height: 40px;
-  padding: 0 18px;
-  font: inherit;
-  font-weight: 500;
-  cursor: pointer;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  transition: background 0.15s, border-color 0.15s;
-}
+  .tx-btn {
+    height: 40px;
+    padding: 0 18px;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: background 0.15s, border-color 0.15s;
+  }
 
-.tx-btn:focus-visible {
-  outline: 2px solid var(--tx-accent);
-  outline-offset: 2px;
-}
+  .tx-btn:focus-visible {
+    outline: 2px solid var(--tx-accent);
+    outline-offset: 2px;
+  }
 
-.tx-btn--primary {
-  background: var(--tx-accent);
-  color: #fff;
-}
+  .tx-btn--primary {
+    background: var(--tx-accent);
+    color: #fff;
+  }
 
-.tx-btn--primary:hover {
-  background: var(--tx-accent-hover);
-}
+  .tx-btn--primary:hover {
+    background: var(--tx-accent-hover);
+  }
 
-.tx-btn--ghost {
-  background: #fff;
-  color: var(--tx-text);
-  border-color: var(--tx-border);
-}
+  .tx-btn--ghost {
+    background: #fff;
+    color: var(--tx-text);
+    border-color: var(--tx-border);
+  }
 
-.tx-btn--ghost:hover {
-  background: #f4f5f6;
-}
+  .tx-btn--ghost:hover {
+    background: #f4f5f6;
+  }
 
-.tx-btn--small {
-  height: 32px;
-  padding: 0 12px;
-  font-size: 0.8125rem;
-}
+  .tx-btn--small {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 0.8125rem;
+  }
 
-.tx-btn--danger {
-  background: #fff;
-  color: var(--tx-expense);
-  border-color: var(--tx-border);
-}
+  .tx-btn--danger {
+    background: #fff;
+    color: var(--tx-expense);
+    border-color: var(--tx-border);
+  }
 
-.tx-btn--danger:hover {
-  background: #fdf0ee;
-  border-color: var(--tx-expense);
-}
+  .tx-btn--danger:hover {
+    background: #fdf0ee;
+    border-color: var(--tx-expense);
+  }
 
-/* ===== Фильтры ===== */
-.tx-filters {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 16px;
-  align-items: end;
-}
+  /* ===== Фильтры ===== */
+  .tx-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    align-items: end;
+  }
 
-.tx-field--wide {
-  grid-column: 1 / -1;
-}
+  .tx-field--wide {
+    grid-column: 1 / -1;
+  }
 
-/* ===== Список транзакций ===== */
-.tx-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+  /* ===== Список транзакций ===== */
+  .tx-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-.tx-item {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 4px 16px;
-  align-items: center;
-  padding: 14px 0;
-  border-top: 1px solid var(--tx-border);
-}
-
-.tx-item:first-child {
-  border-top: 0;
-}
-
-.tx-item__title {
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-
-.tx-item__meta {
-  grid-column: 1;
-  font-size: 0.8125rem;
-  color: var(--tx-muted);
-}
-
-.tx-item__amount {
-  grid-column: 2;
-  grid-row: 1;
-  font-weight: 600;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.tx-item__amount--income {
-  color: var(--tx-income);
-}
-
-.tx-item__amount--expense {
-  color: var(--tx-expense);
-}
-
-.tx-item__actions {
-  grid-column: 1 / -1;
-  display: flex;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.tx-item--editing {
-  background: #f3f8f5;
-}
-
-.tx-empty {
-  margin: 0;
-  padding: 24px 0;
-  text-align: center;
-  color: var(--tx-muted);
-}
-
-/* ===== Планшеты и ПК ===== */
-@media (min-width: 640px) {
   .tx-item {
-    grid-template-columns: 1fr auto auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    align-items: center;
+    padding: 14px 0;
+    border-top: 1px solid var(--tx-border);
+  }
+
+  .tx-item:first-child {
+    border-top: 0;
+  }
+
+  .tx-item__title {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .tx-item__meta {
+    grid-column: 1;
+    font-size: 0.8125rem;
+    color: var(--tx-muted);
   }
 
   .tx-item__amount {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1;
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tx-item__amount--income {
+    color: var(--tx-income);
+  }
+
+  .tx-item__amount--expense {
+    color: var(--tx-expense);
   }
 
   .tx-item__actions {
-    grid-column: 3;
-    grid-row: 1 / span 2;
-    margin-top: 0;
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
   }
+
+  .tx-item--editing {
+    background: #f3f8f5;
+  }
+
+  .tx-empty {
+    margin: 0;
+    padding: 24px 0;
+    text-align: center;
+    color: var(--tx-muted);
+  }
+
+  /* ===== Планшеты и ПК ===== */
+  @media (min-width: 640px) {
+    .tx-item {
+      grid-template-columns: 1fr auto auto;
+    }
+
+    .tx-item__amount {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    .tx-item__actions {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      margin-top: 0;
+    }
+  }
+
+  /* ===== Телефоны ===== */
+  @media (max-width: 639px) {
+    .tx-card {
+      padding: 16px;
+    }
+
+    #transaction-form {
+      grid-template-columns: 1fr;
+    }
+
+    .tx-actions .tx-btn {
+      flex: 1;
+    }
+  }
+
+  /* ===== Dark Mode ===== */
+
+[data-theme="dark"] .tx-page {
+    --tx-accent: #4ade80;
+    --tx-accent-hover: #22c55e;
+    --tx-income: #4ade80;
+    --tx-expense: #f87171;
+
+    --tx-text: var(--text);
+    --tx-muted: var(--text-muted);
+    --tx-border: var(--border);
+    --tx-surface: var(--surface);
 }
 
-/* ===== Телефоны ===== */
-@media (max-width: 639px) {
-  .tx-card {
-    padding: 16px;
-  }
+/* ===== Form Fields ===== */
 
-  #transaction-form {
-    grid-template-columns: 1fr;
-  }
+[data-theme="dark"] .tx-field input,
+[data-theme="dark"] .tx-field select {
+    background: var(--background);
+    color: var(--text);
+}
 
-  .tx-actions .tx-btn {
-    flex: 1;
-  }
+[data-theme="dark"] .tx-field input::placeholder {
+    color: var(--text-muted);
+}
+
+/* ===== Transaction Type ===== */
+
+[data-theme="dark"] .tx-type span {
+    background: var(--background);
+    color: var(--text);
+}
+
+[data-theme="dark"] .tx-type input[value="expense"]:checked + span {
+    background: #991b1b;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .tx-type input[value="income"]:checked + span {
+    background: #166534;
+    border-color: #16a34a;
+    color: #ffffff;
+}
+
+/* ===== Buttons ===== */
+
+[data-theme="dark"] .tx-btn--primary {
+    color: #052e16;
+}
+
+[data-theme="dark"] .tx-btn--ghost,
+[data-theme="dark"] .tx-btn--danger {
+    background: var(--background);
+}
+
+[data-theme="dark"] .tx-btn--ghost:hover {
+    background: var(--border);
+}
+
+[data-theme="dark"] .tx-btn--danger:hover {
+    background: #450a0a;
+}
+
+/* ===== Error Message ===== */
+
+[data-theme="dark"] .tx-error {
+    background: #450a0a;
+    color: #fca5a5;
+}
+
+/* ===== Editing Transaction ===== */
+
+[data-theme="dark"] .tx-item--editing {
+    background: var(--primary-light);
 }
