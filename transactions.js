@@ -100,6 +100,7 @@ function createTransactionItem(transaction) {
   const li = document.createElement("li");
   li.className = "tx-item";
   li.dataset.id = transaction.id;
+
   if (idInput.value === transaction.id) {
     li.classList.add("tx-item--editing");
   }
@@ -110,7 +111,13 @@ function createTransactionItem(transaction) {
 
   const meta = document.createElement("div");
   meta.className = "tx-item__meta";
-  const categoryName = CATEGORY_LABELS[transaction.category] || "Другое";
+
+  const categoryName = t(
+    Object.hasOwn(CATEGORY_LABELS, transaction.category)
+      ? transaction.category
+      : "other",
+  );
+
   meta.textContent = `${categoryName} · ${formatDate(transaction.date)}`;
 
   const amount = document.createElement("div");
@@ -124,13 +131,13 @@ function createTransactionItem(transaction) {
   const editBtn = document.createElement("button");
   editBtn.type = "button";
   editBtn.className = "tx-btn tx-btn--ghost tx-btn--small";
-  editBtn.textContent = "Изменить";
+  editBtn.textContent = t("edit");
   editBtn.dataset.action = "edit";
 
   const deleteBtn = document.createElement("button");
   deleteBtn.type = "button";
   deleteBtn.className = "tx-btn tx-btn--danger tx-btn--small";
-  deleteBtn.textContent = "Удалить";
+  deleteBtn.textContent = t("delete");
   deleteBtn.dataset.action = "delete";
 
   actions.append(editBtn, deleteBtn);
@@ -149,13 +156,17 @@ function renderTransactions() {
   });
 
   if (transactions.length === 0) {
-    emptyEl.textContent = "Транзакций пока нет";
+    emptyEl.textContent = t("noTransactions");
   } else {
-    emptyEl.textContent = "Ничего не найдено по заданным условиям";
+    emptyEl.textContent = t("noResults");
   }
 
   emptyEl.hidden = visible.length > 0;
-  countEl.textContent = `Показано: ${visible.length} из ${transactions.length}`;
+
+  countEl.textContent = t("transactionsCount", {
+    visible: visible.length,
+    total: transactions.length,
+  });
 }
 
 /* ===== Форма ===== */
@@ -165,11 +176,13 @@ function generateId() {
 }
 
 function showError(message) {
-  errorEl.textContent = message;
+  errorEl.dataset.errorKey = message;
+  errorEl.textContent = t(message);
   errorEl.hidden = false;
 }
 
 function hideError() {
+  delete errorEl.dataset.errorKey;
   errorEl.textContent = "";
   errorEl.hidden = true;
 }
@@ -191,26 +204,31 @@ function readFormData() {
 // Возвращает текст ошибки или пустую строку, если всё хорошо
 function validateTransaction(data) {
   if (data.title === "") {
-    return "Введите название транзакции.";
+    return "errorTitle";
   }
+
   if (!Number.isFinite(data.amount) || data.amount <= 0) {
-    return "Сумма должна быть больше нуля.";
+    return "errorAmount";
   }
+
   if (!Number.isInteger(data.amount)) {
-    return "Enter the whole sum";
+    return "errorInteger";
   }
+
   if (data.date === "") {
-    return "Choose date";
+    return "errorDate";
   }
+
   if (data.type !== "income" && data.type !== "expense") {
-    return "Choose transaction type";
+    return "errorType";
   }
-  if (!CATEGORY_LABELS[data.category]) {
-    return "Choose catergory.";
+
+  if (!Object.hasOwn(CATEGORY_LABELS, data.category)) {
+    return "errorCategory";
   }
+
   return "";
 }
-
 function resetForm() {
   formEl.reset();
   idInput.value = "";
@@ -265,8 +283,11 @@ function startEditing(id) {
   categoryInput.value = transaction.category;
   dateInput.value = transaction.date;
 
-  formTitleEl.textContent = "Edit";
-  submitBtn.textContent = "Save";
+  formTitleEl.dataset.i18n = "editTransaction";
+  formTitleEl.textContent = t("editTransaction");
+
+  submitBtn.dataset.i18n = "saveTransaction";
+  submitBtn.textContent = t("saveTransaction");
   cancelBtn.hidden = false;
   hideError();
 
@@ -280,8 +301,11 @@ function startEditing(id) {
 // Возвращаем форму в режим "Добавление"
 function stopEditing() {
   resetForm();
-  formTitleEl.textContent = "New transaction";
-  submitBtn.textContent = "Add";
+  formTitleEl.dataset.i18n = "newTransaction";
+  formTitleEl.textContent = t("newTransaction");
+
+  submitBtn.dataset.i18n = "addTransaction";
+  submitBtn.textContent = t("addTransaction");
   cancelBtn.hidden = true;
   renderTransactions();
 }
@@ -290,7 +314,11 @@ function deleteTransaction(id) {
   const transaction = findTransaction(id);
   if (!transaction) return;
 
-  const confirmed = confirm(`Delete transaction «${transaction.title}»?`);
+  const confirmed = confirm(
+    t("confirmDelete", {
+      title: transaction.title,
+    }),
+  );
   if (!confirmed) return;
 
   transactions = transactions.filter(function (t) {
@@ -340,11 +368,23 @@ function init() {
   cancelBtn.addEventListener("click", stopEditing);
 
   searchInput.addEventListener("input", renderTransactions);
-  [filterTypeSelect, filterCategorySelect, filterFromInput, filterToInput, sortSelect]
-    .forEach(function (el) {
-      el.addEventListener("change", renderTransactions);
-    });
+  [
+    filterTypeSelect,
+    filterCategorySelect,
+    filterFromInput,
+    filterToInput,
+    sortSelect,
+  ].forEach(function (el) {
+    el.addEventListener("change", renderTransactions);
+  });
   resetFiltersBtn.addEventListener("click", resetFilters);
 }
 init();
 
+document.addEventListener("languageChanged", () => {
+  renderTransactions();
+
+  if (!errorEl.hidden && errorEl.dataset.errorKey) {
+    errorEl.textContent = t(errorEl.dataset.errorKey);
+  }
+});

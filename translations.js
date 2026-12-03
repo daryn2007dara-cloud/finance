@@ -59,6 +59,20 @@ const TRANSLATIONS = {
     errorType: "Select a transaction type.",
     errorCategory: "Select a category.",
     confirmDelete: "Delete transaction «{title}»?",
+    budgetDescription: "Plan and manage your monthly spending.",
+    totalBudget: "Total Budget",
+    totalSpent: "Total Spent",
+    remainingBudget: "Remaining Budget",
+    createBudget: "Create Budget",
+    createBudgetDescription: "Set a monthly spending limit for a category.",
+    selectCategory: "Select category",
+    monthlyLimit: "Monthly Limit (KZT)",
+    addBudget: "Add Budget",
+    categoryBudgets: "Category Budgets",
+    categoryBudgetsDescription: "Track your spending limits by category.",
+    noBudgets: "No budgets yet",
+    noBudgetsDescription:
+      "Create your first budget to start tracking expenses.",
   },
 
   ru: {
@@ -97,7 +111,6 @@ const TRANSLATIONS = {
     addTransaction: "Добавить транзакцию",
     saveTransaction: "Сохранить изменения",
     cancel: "Отмена",
-
     searchAndFilters: "Поиск и фильтры",
     searchByTitle: "Поиск по названию",
     searchPlaceholder: "Поиск транзакций...",
@@ -110,7 +123,6 @@ const TRANSLATIONS = {
     highestFirst: "Сумма: по убыванию",
     lowestFirst: "Сумма: по возрастанию",
     resetFilters: "Сбросить фильтры",
-
     transactionHistory: "История транзакций",
     noResults: "Транзакции не найдены",
     edit: "Изменить",
@@ -123,6 +135,20 @@ const TRANSLATIONS = {
     errorType: "Выберите тип транзакции.",
     errorCategory: "Выберите категорию.",
     confirmDelete: "Удалить транзакцию «{title}»?",
+    budgetDescription: "Планируйте и контролируйте ежемесячные расходы.",
+    totalBudget: "Общий бюджет",
+    totalSpent: "Всего потрачено",
+    remainingBudget: "Остаток бюджета",
+    createBudget: "Создать бюджет",
+    createBudgetDescription:
+      "Установите месячный лимит расходов для категории.",
+    selectCategory: "Выберите категорию",
+    monthlyLimit: "Месячный лимит (KZT)",
+    addBudget: "Добавить бюджет",
+    categoryBudgets: "Бюджеты по категориям",
+    categoryBudgetsDescription: "Контролируйте лимиты расходов по категориям.",
+    noBudgets: "Бюджетов пока нет",
+    noBudgetsDescription: "Создайте первый бюджет, чтобы отслеживать расходы.",
   },
 
   kk: {
@@ -185,5 +211,19 @@ const TRANSLATIONS = {
     errorType: "Транзакция түрін таңдаңыз.",
     errorCategory: "Санатты таңдаңыз.",
     confirmDelete: "«{title}» транзакциясын жою керек пе?",
+    budgetDescription: "Ай сайынғы шығындарыңызды жоспарлаңыз және басқарыңыз.",
+    totalBudget: "Жалпы бюджет",
+    totalSpent: "Жалпы шығын",
+    remainingBudget: "Бюджет қалдығы",
+    createBudget: "Бюджет құру",
+    createBudgetDescription: "Санат бойынша айлық шығын лимитін белгілеңіз.",
+    selectCategory: "Санатты таңдаңыз",
+    monthlyLimit: "Айлық лимит (KZT)",
+    addBudget: "Бюджет қосу",
+    categoryBudgets: "Санаттар бойынша бюджеттер",
+    categoryBudgetsDescription: "Санаттар бойынша шығын лимиттерін бақылаңыз.",
+    noBudgets: "Әзірге бюджеттер жоқ",
+    noBudgetsDescription:
+      "Шығындарды бақылау үшін алғашқы бюджетіңізді құрыңыз.",
   },
 };
