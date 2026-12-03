@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Finance Tracker | Budget</title>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="budget.css" />
+  </head>
+
+  <body>
+    <aside class="sidebar">
+      <a href="index.html" class="logo"> Finance<span>Tracker</span> </a>
+
+      <nav class="sidebar-nav">
+        <a href="index.html">Dashboard</a>
+        <a href="transactions.html">Transactions</a>
+        <a href="budget.html" class="active" aria-current="page"> Budget </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Finance Tracker v1.0</p>
+      </div>
+    </aside>
+
+    <div class="app-content">
+      <header class="topbar">
+        <h2>Finance Tracker</h2>
+        <div class="currency">KZT</div>
+      </header>
+
+      <main class="main-content">
+        <section class="budget-heading">
+          <div>
+            <h1>Budget</h1>
+            <p>Plan and manage your monthly spending.</p>
+          </div>
+
+          <input type="month" id="budget-month" aria-label="Budget month" />
+        </section>
+
+        <section class="budget-summary">
+          <div class="budget-summary-card">
+            <p>Total Budget</p>
+            <h2 id="total-budget">0 ₸</h2>
+          </div>
+
+          <div class="budget-summary-card">
+            <p>Total Spent</p>
+            <h2 id="budget-spent">0 ₸</h2>
+          </div>
+
+          <div class="budget-summary-card">
+            <p>Remaining Budget</p>
+            <h2 id="budget-remaining">0 ₸</h2>
+          </div>
+        </section>
+
+        <section class="budget-form-card">
+          <h2>Create Budget</h2>
+          <p>Set a monthly spending limit for a category.</p>
+
+          <form id="budget-form">
+            <input type="hidden" id="budget-id" />
+
+            <div class="budget-field">
+              <label for="budget-category">Category</label>
+
+              <select id="budget-category" required>
+                <option value="" disabled selected>Select category</option>
+                <option value="food">Food</option>
+                <option value="transport">Transport</option>
+                <option value="shopping">Shopping</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="health">Health</option>
+                <option value="education">Education</option>
+                <option value="housing">Housing</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="budget-field">
+              <label for="budget-limit">Monthly Limit (KZT)</label>
+
+              <input
+                type="number"
+                id="budget-limit"
+                placeholder="50000"
+                min="1"
+                step="1"
+                required
+              />
+            </div>
+
+            <p id="budget-error" class="budget-error" hidden></p>
+
+            <div class="budget-form-actions">
+              <button type="submit" id="budget-submit">Add Budget</button>
+
+              <button type="button" id="budget-cancel" hidden>Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="budget-list-section">
+          <div class="budget-list-heading">
+            <h2>Category Budgets</h2>
+            <p>Track your spending limits by category.</p>
+          </div>
+
+          <div id="budget-list" class="budget-list"></div>
+
+          <div id="budget-empty" class="budget-empty">
+            <h3>No budgets yet</h3>
+            <p>Create your first budget to start tracking expenses.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>&copy; 2026 Finance Tracker</p>
+      </footer>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="budget.js"></script>
+  </body>
+</html>
