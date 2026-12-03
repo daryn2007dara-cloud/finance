@@ -546,17 +546,3 @@ function initAuth() {
 }
 
 initAuth();
-/* ===== Запуск ===== */
-
-function initAuth() {
-  if (!guardPage()) return;
-
-  initPasswordToggles();
-  initRegisterForm();
-  initLoginForm();
-  initLogoutButtons();
-  initProfilePage();
-  initUserMenu();
-}
-
-initAuth();

@@ -1,32 +1,50 @@
 const TRANSACTIONS_KEY = "finance_transactions";
 const BUDGETS_KEY = "finance_budgets";
 
+// Current user
+
+function getUserStorageKey(key) {
+  const userId = localStorage.getItem("finance_current_user");
+
+  if (!userId) {
+    return null;
+  }
+
+  return `${key}_${userId}`;
+}
+
 // Transactions
 
 function getTransactions() {
-    return JSON.parse(
-        localStorage.getItem(TRANSACTIONS_KEY) || "[]"
-    );
+  const key = getUserStorageKey(TRANSACTIONS_KEY);
+
+  if (!key) return [];
+
+  return JSON.parse(localStorage.getItem(key) || "[]");
 }
 
 function saveTransactions(transactions) {
-    localStorage.setItem(
-        TRANSACTIONS_KEY,
-        JSON.stringify(transactions)
-    );
+  const key = getUserStorageKey(TRANSACTIONS_KEY);
+
+  if (!key) return;
+
+  localStorage.setItem(key, JSON.stringify(transactions));
 }
 
 // Budgets
 
 function getBudgets() {
-    return JSON.parse(
-        localStorage.getItem(BUDGETS_KEY) || "[]"
-    );
+  const key = getUserStorageKey(BUDGETS_KEY);
+
+  if (!key) return [];
+
+  return JSON.parse(localStorage.getItem(key) || "[]");
 }
 
 function saveBudgets(budgets) {
-    localStorage.setItem(
-        BUDGETS_KEY,
-        JSON.stringify(budgets)
-    );
+  const key = getUserStorageKey(BUDGETS_KEY);
+
+  if (!key) return;
+
+  localStorage.setItem(key, JSON.stringify(budgets));
 }
