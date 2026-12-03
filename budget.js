@@ -59,59 +59,59 @@ monthInput.value = getCurrentMonth();
 /* ===== Create Budget ===== */
 
 function handleBudgetSubmit(event) {
-    event.preventDefault();
+  event.preventDefault();
 
-    const id = budgetId.value;
-    const category = categoryInput.value;
-    const limit = Number(limitInput.value);
-    const month = getSelectedMonth();
+  const id = budgetId.value;
+  const category = categoryInput.value;
+  const limit = Number(limitInput.value);
+  const month = getSelectedMonth();
 
-    errorElement.hidden = true;
+  errorElement.hidden = true;
 
-    if (!month || !BUDGET_CATEGORIES[category] ||
-        !Number.isInteger(limit) || limit <= 0) {
+  if (
+    !month ||
+    !BUDGET_CATEGORIES[category] ||
+    !Number.isInteger(limit) ||
+    limit <= 0
+  ) {
+    errorElement.dataset.errorKey = "errorBudgetInvalid";
+    errorElement.textContent = t("errorBudgetInvalid");
+    errorElement.hidden = false;
+    return;
+  }
 
-        errorElement.textContent =
-            "Please enter a valid category, month and limit.";
+  const existingBudget = budgets.find(
+    (budget) =>
+      budget.category === category &&
+      budget.month === month &&
+      budget.id !== id,
+  );
 
-        errorElement.hidden = false;
-        return;
-    }
+  if (existingBudget) {
+    errorElement.dataset.errorKey = "errorBudgetDuplicate";
+    errorElement.textContent = t("errorBudgetDuplicate");
+    errorElement.hidden = false;
+    return;
+  }
 
-    const existingBudget = budgets.find(budget =>
-        budget.category === category &&
-        budget.month === month &&
-        budget.id !== id
+  if (id) {
+    budgets = budgets.map((budget) =>
+      budget.id === id ? { ...budget, category, limit, month } : budget,
     );
+  } else {
+    budgets.push({
+      id: crypto.randomUUID(),
+      category,
+      limit,
+      month,
+    });
+  }
 
-    if (existingBudget) {
-        errorElement.textContent =
-            "A budget for this category already exists.";
+  saveBudgets(budgets);
 
-        errorElement.hidden = false;
-        return;
-    }
-
-    if (id) {
-        budgets = budgets.map(budget =>
-            budget.id === id
-                ? { ...budget, category, limit, month }
-                : budget
-        );
-    } else {
-        budgets.push({
-            id: crypto.randomUUID(),
-            category,
-            limit,
-            month
-        });
-    }
-
-    saveBudgets(budgets);
-
-    resetBudgetForm();
-    updateBudgetSummary();
-    renderBudgets();
+  resetBudgetForm();
+  updateBudgetSummary();
+  renderBudgets();
 }
 
 /* ===== Event Listeners ===== */
@@ -203,58 +203,59 @@ function renderBudgets() {
     card.className = "budget-card";
 
     card.innerHTML = `
-            <div class="budget-card-header">
-                <h3>${BUDGET_CATEGORIES[budget.category]}</h3>
+      <div class="budget-card-header">
+        <h3>${t(budget.category)}</h3>
 
-                <div class="budget-card-actions">
-                    <button class="budget-edit">
-                        Edit
-                    </button>
+        <div class="budget-card-actions">
+          <button class="budget-edit">
+            ${t("edit")}
+          </button>
 
-                    <button class="budget-delete">
-                        Delete
-                    </button>
-                </div>
-            </div>
+          <button class="budget-delete">
+            ${t("delete")}
+          </button>
+        </div>
+      </div>
 
-            <div class="budget-amounts">
-                <div>
-                    <p>Spent</p>
-                    <strong>${formatCurrency(stats.spent)}</strong>
-                </div>
+      <div class="budget-amounts">
+        <div>
+          <p>${t("spent")}</p>
+          <strong>${formatCurrency(stats.spent)}</strong>
+        </div>
 
-                <div>
-                    <p>Monthly Limit</p>
-                    <strong>${formatCurrency(budget.limit)}</strong>
-                </div>
-            </div>
+        <div>
+          <p>${t("budgetLimit")}</p>
+          <strong>${formatCurrency(budget.limit)}</strong>
+        </div>
+      </div>
 
-            <div class="budget-progress">
-                <div
-                    class="budget-progress-fill ${stats.status}"
-                    style="width: ${Math.min(stats.percentage, 100)}%">
-                </div>
-            </div>
+      <div class="budget-progress">
+        <div
+          class="budget-progress-fill ${stats.status}"
+          style="width: ${Math.min(stats.percentage, 100)}%">
+        </div>
+      </div>
 
-            <div class="budget-card-footer">
-                <span class="${stats.status}">
-                    ${formatCurrency(Math.abs(stats.remaining))}
-                    ${stats.remaining < 0 ? "over budget" : "remaining"}
-                </span>
+      <div class="budget-card-footer">
+        <span class="${stats.status}">
+          ${formatCurrency(Math.abs(stats.remaining))}
+          ${t(stats.remaining < 0 ? "overBudget" : "remaining")}
+        </span>
 
-                <span>
-                    ${Math.round(stats.percentage)}%
-                </span>
-            </div>
-        `;
+        <span>
+          ${Math.round(stats.percentage)}%
+        </span>
+      </div>
+    `;
 
     card.querySelector(".budget-edit").addEventListener("click", () => {
       editBudget(budget.id);
     });
-    card.querySelector(".budget-delete")
-    .addEventListener("click", () => {
-        deleteBudget(budget.id);
+
+    card.querySelector(".budget-delete").addEventListener("click", () => {
+      deleteBudget(budget.id);
     });
+
     budgetList.appendChild(card);
   });
 }
@@ -272,11 +273,19 @@ function editBudget(id) {
   categoryInput.value = budget.category;
   limitInput.value = budget.limit;
 
-  submitButton.textContent = "Save Changes";
+  submitButton.dataset.i18n = "saveBudget";
+  submitButton.textContent = t("saveBudget");
+
   cancelButton.hidden = false;
+
+  delete errorElement.dataset.errorKey;
+  errorElement.textContent = "";
   errorElement.hidden = true;
 
-  document.querySelector(".budget-form-card h2").textContent = "Edit Budget";
+  const formHeading = document.querySelector(".budget-form-card h2");
+
+  formHeading.dataset.i18n = "editBudget";
+  formHeading.textContent = t("editBudget");
 
   budgetForm.scrollIntoView({
     behavior: "smooth",
@@ -288,11 +297,20 @@ function resetBudgetForm() {
   budgetForm.reset();
 
   budgetId.value = "";
-  submitButton.textContent = "Add Budget";
+
+  submitButton.dataset.i18n = "addBudget";
+  submitButton.textContent = t("addBudget");
+
   cancelButton.hidden = true;
+
+  delete errorElement.dataset.errorKey;
+  errorElement.textContent = "";
   errorElement.hidden = true;
 
-  document.querySelector(".budget-form-card h2").textContent = "Create Budget";
+  const formHeading = document.querySelector(".budget-form-card h2");
+
+  formHeading.dataset.i18n = "createBudget";
+  formHeading.textContent = t("createBudget");
 }
 
 cancelButton.addEventListener("click", resetBudgetForm);
@@ -300,40 +318,50 @@ cancelButton.addEventListener("click", resetBudgetForm);
 /* ===== Delete Budget ===== */
 
 function deleteBudget(id) {
-    const budget = budgets.find(item => item.id === id);
+  const budget = budgets.find((item) => item.id === id);
 
-    if (!budget) return;
+  if (!budget) return;
 
-    const confirmed = confirm(
-        `Delete the ${BUDGET_CATEGORIES[budget.category]} budget?`
-    );
+  const confirmed = confirm(
+    t("confirmDeleteBudget", {
+      category: t(budget.category),
+    }),
+  );
 
-    if (!confirmed) return;
+  if (!confirmed) return;
 
-    budgets = budgets.filter(budget => budget.id !== id);
+  budgets = budgets.filter((budget) => budget.id !== id);
 
-    saveBudgets(budgets);
+  saveBudgets(budgets);
 
-    if (budgetId.value === id) {
-        resetBudgetForm();
-    }
+  if (budgetId.value === id) {
+    resetBudgetForm();
+  }
 
-    updateBudgetSummary();
-    renderBudgets();
+  updateBudgetSummary();
+  renderBudgets();
 }
 
 /* ===== Month Selection ===== */
 
 monthInput.addEventListener("change", () => {
-    if (!monthInput.value) {
-        monthInput.value = getCurrentMonth();
-    }
+  if (!monthInput.value) {
+    monthInput.value = getCurrentMonth();
+  }
 
-    resetBudgetForm();
+  resetBudgetForm();
 
-    budgets = getBudgets();
-    transactions = getTransactions();
+  budgets = getBudgets();
+  transactions = getTransactions();
 
-    updateBudgetSummary();
-    renderBudgets();
+  updateBudgetSummary();
+  renderBudgets();
+});
+
+document.addEventListener("languageChanged", () => {
+  renderBudgets();
+
+  if (!errorElement.hidden && errorElement.dataset.errorKey) {
+    errorElement.textContent = t(errorElement.dataset.errorKey);
+  }
 });
